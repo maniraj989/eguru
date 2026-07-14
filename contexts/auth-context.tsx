@@ -132,8 +132,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     const checkAuth = async () => {
       initializeMockDb();
-      const forceSandbox = localStorage.getItem('eguru_force_sandbox') === 'true';
-      const configured = isSupabaseConfigured() && !forceSandbox;
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem('eguru_force_sandbox');
+      }
+      const configured = isSupabaseConfigured();
       setIsSandbox(!configured);
 
       if (configured) {

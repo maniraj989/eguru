@@ -27,21 +27,6 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      // Direct sandbox override for main demo credentials
-      if (email.trim() === 'kb@gmail.com' && password === 'Teacher@123') {
-        localStorage.setItem('eguru_force_sandbox', 'true');
-        simulateLoginAs('teacher');
-        setLoading(false);
-        return;
-      }
-      
-      if (email.trim() === 'admin@eguru.com' && password === 'Admin@123') {
-        localStorage.setItem('eguru_force_sandbox', 'true');
-        simulateLoginAs('admin');
-        setLoading(false);
-        return;
-      }
-
       if (isSandbox) {
         setError('Invalid email or password. Use kb@gmail.com and Teacher@123 for sandbox teacher access.');
       } else {
